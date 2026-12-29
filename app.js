@@ -30,27 +30,22 @@ function last7(){let out=[];for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.g
 function chart(id,field,max){let items=last7();$(id).innerHTML=items.map(x=>{let val=x.log?x.log[field]:0;return `<div class="bar-col"><b>${x.log?val:"—"}</b><div class="bar" style="height:${x.log?Math.max(4,val/max*88):3}px;opacity:${x.log?1:.2}"></div><small>${x.label}</small></div>`}).join("")}
 function renderInsights(){chart("#moodChart","mood",5);chart("#sleepChart","sleep",12);let counts={};data.logs.forEach(l=>{if(l.trigger&&l.trigger!=="مفيش محفز واضح")counts[l.trigger]=(counts[l.trigger]||0)+1});let entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]);$("#triggerSummary").innerHTML=entries.length?entries.map(([k,v])=>`<div class="trigger-row"><span>${k}</span><div class="trigger-track"><i style="width:${v/entries[0][1]*100}%"></i></div><b>${v}</b></div>`).join(""):`<p class="muted">لسه مفيش بيانات كفاية. سجّل يومك عشان تظهر الأنماط.</p>`;$("#reportDays").textContent=data.logs.length;$("#reportSessions").textContent=data.sessions.length}
 function renderChallenges(){let n=Math.min(7,new Set(data.logs.map(x=>x.date)).size);$("#challengeProgress").style.width=n/7*100+"%";$("#challengeLabel").textContent=n+" من 7 أيام مكتملة";let a=$$("#achievements .achievement");let flags=[data.logs.length>0,data.sessions.length>0,data.logs.length>=3,data.logs.filter(x=>x.sleep>0).length>=3];a.forEach((el,i)=>el.classList.toggle("unlocked",flags[i]))}
-function renderAll(){let n=daysSince(data.startDate);$("#streakDays").textContent=n;$("#startDate").textContent=fmtDate(data.startDate);$("#trackedDays").textContent=data.logs.length;$("#urgeSessions").textContent=data.sessions.length;$("#reportDays").textContent=data.logs.length;$("#reportSessions").textContent=data.sessions.length;let recent=data.logs.slice(-7);$("#moodAverage").textContent=recent.length?(recent.reduce((a,x)=>a+x.mood,0)/recent.length).toFixed(1)+"/5":"—";$("#sleepAverage").textContent=recent.length?(recent.reduce((a,x)=>a+x.sleep,0)/recent.length).toFixed(1):"—";$("#reminderToggle").classList.toggle("on",data.reminder);renderChallenges()}
-let chatHistory=[];
-let chatBusy=false;
-function addChat(text,who){let d=document.createElement("div");d.className="bubble "+who;d.textContent=text;$("#chatMessages").appendChild(d);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight;return d}
-async function sendChat(msg){
-  msg=msg.trim(); if(!msg||chatBusy)return;
-  addChat(msg,"user"); chatHistory.push({role:"user",text:msg});
-  $("#chatInput").value=""; chatBusy=true;
-  const sendButton=$("#chatForm button"); sendButton.disabled=true;
-  const pending=addChat("ثواني، بفكر معاك…","bot");
-  try{
-    const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:chatHistory.slice(-16)})});
-    const result=await response.json().catch(()=>({}));
-    if(!response.ok)throw new Error(result.error||"حصلت مشكلة في الاتصال بالمساعد.");
-    pending.textContent=result.reply;
-    chatHistory.push({role:"model",text:result.reply});
-  }catch(err){
-    pending.textContent=err.message.includes("GEMINI_API_KEY")?"المساعد الذكي لسه محتاج إعداد مفتاح الاتصال من إعدادات Vercel. باقي التطبيق شغال عادي.":"مش قادر أوصل للمساعد دلوقتي. اتأكد من الإنترنت وجرب تاني بعد شوية.";
-  }finally{chatBusy=false;sendButton.disabled=false;$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight}
+function updateJourneyCounter(){
+  const started=data.startDate?new Date(data.startDate+"T00:00:00"):null;
+  const valid=started&&!Number.isNaN(started.getTime())&&started.getTime()<=Date.now();
+  $("#journeyStatus").textContent=valid?"رحلتك مستمرة":"ابدأ رحلتك";
+  $("#journeyCaption").textContent=valid?"كل يوم وكل ساعة بتضيف لرحلتك. خليك مركز في الخطوة الجاية.":"حدد تاريخ البداية عشان تتابع رحلتك لحظة بلحظة.";
+  if(!valid){$("#streakDays").textContent="0";$("#streakHours").textContent="00";$("#streakMinutes").textContent="00";$("#streakSeconds").textContent="00";return}
+  let total=Math.floor((Date.now()-started.getTime())/1000);
+  const days=Math.floor(total/86400); total%=86400;
+  const hours=Math.floor(total/3600); total%=3600;
+  const minutes=Math.floor(total/60); const seconds=total%60;
+  $("#streakDays").textContent=days;
+  $("#streakHours").textContent=String(hours).padStart(2,"0");
+  $("#streakMinutes").textContent=String(minutes).padStart(2,"0");
+  $("#streakSeconds").textContent=String(seconds).padStart(2,"0");
 }
-$("#chatForm").onsubmit=e=>{e.preventDefault();sendChat($("#chatInput").value)};$$("[data-prompt]").forEach(b=>b.onclick=()=>sendChat(b.dataset.prompt));
+function renderAll(){updateJourneyCounter();$("#startDate").textContent=fmtDate(data.startDate);$("#trackedDays").textContent=data.logs.length;$("#urgeSessions").textContent=data.sessions.length;$("#reportDays").textContent=data.logs.length;$("#reportSessions").textContent=data.sessions.length;let recent=data.logs.slice(-7);$("#moodAverage").textContent=recent.length?(recent.reduce((a,x)=>a+x.mood,0)/recent.length).toFixed(1)+"/5":"—";$("#sleepAverage").textContent=recent.length?(recent.reduce((a,x)=>a+x.sleep,0)/recent.length).toFixed(1):"—";$("#reminderToggle").classList.toggle("on",data.reminder);renderChallenges()}
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="reset-my-data.json";a.click();URL.revokeObjectURL(a.href)}
 $("#exportBtn").onclick=$("#settingsExportBtn").onclick=exportData;
 $("#reminderToggle").onclick=()=>{data.reminder=!data.reminder;save();openModal(`<h2>التذكير اليومي</h2><p>${data.reminder?"تم تفعيل تفضيل التذكير داخل التطبيق.":"تم إيقاف تفضيل التذكير."} إشعارات الويب تحتاج إذنًا من المتصفح، وقد لا تعمل في كل ظروف iPhone.</p><button class="primary-btn full" id="okModal">حسنًا</button>`);$("#okModal").onclick=()=>$("#modal").close()};
@@ -58,4 +53,4 @@ $("#protectionBtn").onclick=()=>openModal(`<h2>تقليل الوصول للمح�
 $("#deleteDataBtn").onclick=()=>{openModal(`<h2>تأكيد حذف البيانات</h2><p>هل أنت متأكد؟ لا يمكن التراجع عن حذف التسجيلات المحلية.</p><button class="danger-btn full" id="confirmDelete">حذف نهائي</button>`);$("#modalBody").querySelector("#confirmDelete").addEventListener("click",()=>{localStorage.removeItem(KEY);data={...defaults};save();$("#modal").close()})};
 $("#privacyBtn").onclick=()=>showView("settings");
 if("serviceWorker"in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
-renderAll();
+renderAll();setInterval(updateJourneyCounter,1000);

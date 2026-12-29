@@ -25,13 +25,23 @@
           <div><p class="eyebrow">مساحتك الشخصية</p><h1>أهلًا بيك 👋</h1><p class="muted">التغيير مش سباق. خطوة واعية كل يوم.</p></div>
           <div class="avatar">R</div>
         </div>
-        <div class="hero-card">
+        <div class="hero-card journey-hero">
           <div class="hero-glow"></div>
-          <div class="hero-top"><span class="eyebrow light">رحلتك الحالية</span><span class="status-pill"><i></i> مستمر</span></div>
-          <div class="streak"><strong id="streakDays">0</strong><span>يوم</span></div>
-          <p class="hero-sub">من بداية رحلتك</p>
-          <div class="hero-bottom"><div><small>بداية الرحلة</small><b id="startDate">لم تبدأ بعد</b></div><button class="text-button" id="startJourneyBtn">تحديد البداية ←</button></div>
+          <div class="hero-top"><span class="eyebrow light">رحلتك الحالية</span><span class="status-pill"><i></i><span id="journeyStatus">ابدأ رحلتك</span></span></div>
+          <div class="journey-counter">
+            <div class="counter-main"><strong id="streakDays">0</strong><span>يوم</span></div>
+            <div class="counter-units">
+              <div><b id="streakHours">00</b><small>ساعة</small></div>
+              <i>:</i>
+              <div><b id="streakMinutes">00</b><small>دقيقة</small></div>
+              <i>:</i>
+              <div><b id="streakSeconds">00</b><small>ثانية</small></div>
+            </div>
+          </div>
+          <p class="hero-sub" id="journeyCaption">كل لحظة واعية ليها قيمة.</p>
+          <div class="hero-bottom"><div><small>بداية الرحلة</small><b id="startDate">لم تبدأ بعد</b></div><button class="text-button" id="startJourneyBtn">تعديل التاريخ ←</button></div>
         </div>
+        <div class="daily-focus"><span class="focus-mark">✦</span><div><b>ركز على الخطوة الجاية</b><p>مش مطلوب منك تفكر في الشهر كله. اختار قرار صحي واحد للنهارده.</p></div></div>
         <div class="section-heading"><div><p class="eyebrow">النهارده</p><h2>متابعة سريعة</h2></div><span class="muted small">دقيقة واحدة تكفي</span></div>
         <div class="quick-grid">
           <button class="quick-card" data-nav="urge"><span class="quick-icon blue">✦</span><b>حاسس برغبة؟</b><small>ابدأ خطة مساعدة فورية</small></button>
@@ -93,16 +103,6 @@
         <button class="secondary-btn full" id="exportBtn">تصدير نسخة من بياناتي</button>
       </section>
 
-      <section class="view" id="view-assistant">
-        <div class="page-heading"><p class="eyebrow">مساندة شخصية</p><h1>مساحة كلام آمنة</h1><p class="muted">اكتب اللي شاغلك، أو اختار سؤال يساعدك تبدأ.</p></div>
-        <div class="chat-panel"><div class="chat-header"><div class="assistant-avatar">✦</div><div><b>مساعد RESET</b><small><i class="online-dot"></i> دعم وتوجيه عام</small></div><span class="beta-tag">نسخة أولية</span></div>
-          <div class="chat-messages" id="chatMessages"><div class="bubble bot">أهلًا بيك. أنا هنا أساعدك تفهم اللي بتمر بيه من غير لوم. إيه أكتر حاجة محتاج مساعدة فيها دلوقتي؟</div></div>
-          <div class="suggestions"><button data-prompt="حاسس برغبة ومش عارف أتعامل معاها">حاسس برغبة</button><button data-prompt="حصلت انتكاسة وحاسس بإحباط">حصلت انتكاسة</button><button data-prompt="عايز أفهم محفزاتي">أفهم محفزاتي</button></div>
-          <form class="chat-input-row" id="chatForm"><input id="chatInput" placeholder="اكتب رسالتك..." autocomplete="off" /><button type="submit" aria-label="إرسال">➤</button></form>
-        </div>
-        <p class="disclaimer">المساعد متصل بذكاء اصطناعي عبر خادم آمن. رسائلك تُرسل إلى Google Gemini لمعالجة الرد، فلا تكتب بيانات تعريفية أو أسرارًا. المساعد لا يقدّم تشخيصًا أو علاجًا طبيًا.</p>
-      </section>
-
       <section class="view" id="view-challenges">
         <div class="page-heading"><p class="eyebrow">خطوات صغيرة</p><h1>تحدياتك</h1><p class="muted">الإنجاز مش بس عدد الأيام؛ كل مهارة بتبنيها تستحق التقدير.</p></div>
         <div class="challenge-card featured"><span class="challenge-symbol">✧</span><div><span class="eyebrow light">تحدي البداية</span><h2>7 أيام من الوعي</h2><p>سجّل حالتك يوميًا، ولاحظ محفزاتك، وجرّب أداة مساعدة واحدة على الأقل.</p><div class="progress-track"><i id="challengeProgress"></i></div><small id="challengeLabel">0 من 7 أيام مكتملة</small></div></div>
@@ -122,7 +122,6 @@
       <button class="nav-item" data-view="urge"><span>✦</span><small>مساعدة</small></button>
       <button class="nav-item" data-view="journal"><span>＋</span><small>يومياتي</small></button>
       <button class="nav-item" data-view="insights"><span>▥</span><small>تحليلات</small></button>
-      <button class="nav-item" data-view="assistant"><span>✦</span><small>المساعد</small></button>
       <button class="nav-item" data-view="settings"><span>⚙</span><small>المزيد</small></button>
     </nav>
   </div>
