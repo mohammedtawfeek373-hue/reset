@@ -31,10 +31,26 @@ function chart(id,field,max){let items=last7();$(id).innerHTML=items.map(x=>{let
 function renderInsights(){chart("#moodChart","mood",5);chart("#sleepChart","sleep",12);let counts={};data.logs.forEach(l=>{if(l.trigger&&l.trigger!=="مفيش محفز واضح")counts[l.trigger]=(counts[l.trigger]||0)+1});let entries=Object.entries(counts).sort((a,b)=>b[1]-a[1]);$("#triggerSummary").innerHTML=entries.length?entries.map(([k,v])=>`<div class="trigger-row"><span>${k}</span><div class="trigger-track"><i style="width:${v/entries[0][1]*100}%"></i></div><b>${v}</b></div>`).join(""):`<p class="muted">لسه مفيش بيانات كفاية. سجّل يومك عشان تظهر الأنماط.</p>`;$("#reportDays").textContent=data.logs.length;$("#reportSessions").textContent=data.sessions.length}
 function renderChallenges(){let n=Math.min(7,new Set(data.logs.map(x=>x.date)).size);$("#challengeProgress").style.width=n/7*100+"%";$("#challengeLabel").textContent=n+" من 7 أيام مكتملة";let a=$$("#achievements .achievement");let flags=[data.logs.length>0,data.sessions.length>0,data.logs.length>=3,data.logs.filter(x=>x.sleep>0).length>=3];a.forEach((el,i)=>el.classList.toggle("unlocked",flags[i]))}
 function renderAll(){let n=daysSince(data.startDate);$("#streakDays").textContent=n;$("#startDate").textContent=fmtDate(data.startDate);$("#trackedDays").textContent=data.logs.length;$("#urgeSessions").textContent=data.sessions.length;$("#reportDays").textContent=data.logs.length;$("#reportSessions").textContent=data.sessions.length;let recent=data.logs.slice(-7);$("#moodAverage").textContent=recent.length?(recent.reduce((a,x)=>a+x.mood,0)/recent.length).toFixed(1)+"/5":"—";$("#sleepAverage").textContent=recent.length?(recent.reduce((a,x)=>a+x.sleep,0)/recent.length).toFixed(1):"—";$("#reminderToggle").classList.toggle("on",data.reminder);renderChallenges()}
-function assistantReply(msg){let s=msg.toLowerCase();if(s.includes("انتكاس")||s.includes("رجعت"))return"أنا آسف إنك حاسس بإحباط. الانتكاسة مش معناها إن كل تقدمك اختفى. حاول تبص للموقف بفضول مش بلوم: إيه اللي حصل قبله؟ كنت حاسس بإيه؟ وإيه تغيير صغير ممكن يقلل تكرار نفس الظروف؟";if(s.includes("رغبة")||s.includes("عايز"))return"خلّينا نركز على الدقايق الجاية بس. ابعد عن أي محتوى محفز، غيّر مكانك، وحط الموبايل بعيد. جرّب خطة «مقاومة الرغبة» من التطبيق، وبعدها قيّم شدة الرغبة من جديد.";if(s.includes("محفز")||s.includes("سبب"))return"ابدأ بملاحظة 3 حاجات: الوقت والمكان، إحساسك قبل الرغبة، والحاجة اللي كنت بتعملها. سجّلهم من غير حكم. بعد عدة تسجيلات نقدر نلاحظ الأنماط بدل ما نخمن.";if(s.includes("نوم")||s.includes("توتر")||s.includes("ملل"))return"النوم والتوتر والملل ممكن يكونوا ظروف مرتبطة بزيادة الرغبة عند بعض الناس، لكن ده بيختلف من شخص للتاني. سجّلهم كام يوم وشوف هل فيه نمط واضح عندك.";return"شكرًا إنك شاركتني. ممكن نبدأ بسؤال بسيط: إيه اللي حصل قبل الإحساس ده مباشرة؟ وإيه أكتر حاجة محتاجها دلوقتي: تهدئة، تغيير مكان، ولا فهم الموقف؟"}
-function addChat(text,who){let d=document.createElement("div");d.className="bubble "+who;d.textContent=text;$("#chatMessages").appendChild(d);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight}
-function sendChat(msg){if(!msg.trim())return;addChat(msg,"user");setTimeout(()=>addChat(assistantReply(msg),"bot"),250)}
-$("#chatForm").onsubmit=e=>{e.preventDefault();sendChat($("#chatInput").value);$("#chatInput").value=""};$$("[data-prompt]").forEach(b=>b.onclick=()=>sendChat(b.dataset.prompt));
+let chatHistory=[];
+let chatBusy=false;
+function addChat(text,who){let d=document.createElement("div");d.className="bubble "+who;d.textContent=text;$("#chatMessages").appendChild(d);$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight;return d}
+async function sendChat(msg){
+  msg=msg.trim(); if(!msg||chatBusy)return;
+  addChat(msg,"user"); chatHistory.push({role:"user",text:msg});
+  $("#chatInput").value=""; chatBusy=true;
+  const sendButton=$("#chatForm button"); sendButton.disabled=true;
+  const pending=addChat("ثواني، بفكر معاك…","bot");
+  try{
+    const response=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages:chatHistory.slice(-16)})});
+    const result=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(result.error||"حصلت مشكلة في الاتصال بالمساعد.");
+    pending.textContent=result.reply;
+    chatHistory.push({role:"model",text:result.reply});
+  }catch(err){
+    pending.textContent=err.message.includes("GEMINI_API_KEY")?"المساعد الذكي لسه محتاج إعداد مفتاح الاتصال من إعدادات Vercel. باقي التطبيق شغال عادي.":"مش قادر أوصل للمساعد دلوقتي. اتأكد من الإنترنت وجرب تاني بعد شوية.";
+  }finally{chatBusy=false;sendButton.disabled=false;$("#chatMessages").scrollTop=$("#chatMessages").scrollHeight}
+}
+$("#chatForm").onsubmit=e=>{e.preventDefault();sendChat($("#chatInput").value)};$$("[data-prompt]").forEach(b=>b.onclick=()=>sendChat(b.dataset.prompt));
 function exportData(){let blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="reset-my-data.json";a.click();URL.revokeObjectURL(a.href)}
 $("#exportBtn").onclick=$("#settingsExportBtn").onclick=exportData;
 $("#reminderToggle").onclick=()=>{data.reminder=!data.reminder;save();openModal(`<h2>التذكير اليومي</h2><p>${data.reminder?"تم تفعيل تفضيل التذكير داخل التطبيق.":"تم إيقاف تفضيل التذكير."} إشعارات الويب تحتاج إذنًا من المتصفح، وقد لا تعمل في كل ظروف iPhone.</p><button class="primary-btn full" id="okModal">حسنًا</button>`);$("#okModal").onclick=()=>$("#modal").close()};
