@@ -5,7 +5,7 @@
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#080d19",
-  "theme_color": "#0b1020",
-  "description": "مساحة شخصية لبناء عادات صحية وفهم المحفزات."
+  "background_color": "#0b171d",
+  "theme_color": "#0b171d",
+  "description": "تجربة تعافٍ شخصية تفاعلية لبناء عادات صحية وفهم المحفزات."
 }

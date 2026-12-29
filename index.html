@@ -3,129 +3,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1020" />
+  <meta name="theme-color" content="#0b171d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="description" content="RESET — مساحة شخصية لبناء عادات صحية وفهم المحفزات واستعادة السيطرة." />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="stylesheet" href="styles.css" />
-  <title>RESET — استعد السيطرة</title>
+  <title>RESET — مساحة تعافيك</title>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <a class="brand" href="#" aria-label="RESET الرئيسية"><span class="brand-mark">R</span><span>RESET</span></a>
-      <div class="top-actions">
-        <span class="date-chip" id="todayLabel"></span>
-        <button class="icon-btn" id="privacyBtn" title="الخصوصية" aria-label="الخصوصية">⌑</button>
-      </div>
+      <a class="brand" href="#" aria-label="RESET الرئيسية"><span class="brand-mark">R<span></span></span><span>RESET</span></a>
+      <div class="top-actions"><span class="date-chip" id="todayLabel"></span><button class="icon-btn" id="privacyBtn" title="الخصوصية" aria-label="الخصوصية">⌑</button></div>
     </header>
-
     <main>
       <section class="view active" id="view-home">
-        <div class="welcome-row">
-          <div><p class="eyebrow">مساحتك الشخصية</p><h1>أهلًا بيك 👋</h1><p class="muted">التغيير مش سباق. خطوة واعية كل يوم.</p></div>
-          <div class="avatar">R</div>
+        <div class="welcome-row"><div><p class="eyebrow">مساحتك الآمنة · يوم جديد</p><h1>أهلًا بيك <span class="wave">✳</span></h1><p class="muted">مش مطلوب منك الكمال. بس خطوة واعية كل مرة.</p></div><div class="avatar">R</div></div>
+        <div class="hero-card">
+          <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+          <div class="hero-top"><span class="eyebrow light">رحلتك مع RESET</span><span class="status-pill"><i></i> مستمرين سوا</span></div>
+          <div class="counter-wrap"><div class="counter-ring"><div class="counter-core"><strong id="streakDays">0</strong><span>يوم</span></div></div><div class="counter-copy"><b>كل يوم واعي بيفرق</b><p>التقدم مش خط مستقيم، وكل محاولة بتعلّمك حاجة جديدة.</p><small id="milestoneText">أول محطة: 7 أيام</small></div></div>
+          <div class="hero-bottom"><div><small>بداية الرحلة</small><b id="startDate">لم تبدأ بعد</b></div><button class="text-button" id="startJourneyBtn">تعديل البداية <span>←</span></button></div>
         </div>
-        <div class="hero-card journey-hero">
-          <div class="hero-glow"></div>
-          <div class="hero-top"><span class="eyebrow light">رحلتك الحالية</span><span class="status-pill"><i></i><span id="journeyStatus">ابدأ رحلتك</span></span></div>
-          <div class="journey-counter">
-            <div class="counter-main"><strong id="streakDays">0</strong><span>يوم</span></div>
-            <div class="counter-units">
-              <div><b id="streakHours">00</b><small>ساعة</small></div>
-              <i>:</i>
-              <div><b id="streakMinutes">00</b><small>دقيقة</small></div>
-              <i>:</i>
-              <div><b id="streakSeconds">00</b><small>ثانية</small></div>
-            </div>
-          </div>
-          <p class="hero-sub" id="journeyCaption">كل لحظة واعية ليها قيمة.</p>
-          <div class="hero-bottom"><div><small>بداية الرحلة</small><b id="startDate">لم تبدأ بعد</b></div><button class="text-button" id="startJourneyBtn">تعديل التاريخ ←</button></div>
-        </div>
-        <div class="daily-focus"><span class="focus-mark">✦</span><div><b>ركز على الخطوة الجاية</b><p>مش مطلوب منك تفكر في الشهر كله. اختار قرار صحي واحد للنهارده.</p></div></div>
-        <div class="section-heading"><div><p class="eyebrow">النهارده</p><h2>متابعة سريعة</h2></div><span class="muted small">دقيقة واحدة تكفي</span></div>
+        <div class="daily-focus"><div class="focus-icon">✦</div><div><small>رسالة النهارده</small><b id="dailyMessage">خد القرار الصح للحظة الحالية، وسيب بكرة لبكرة.</b></div><span class="focus-spark">✧</span></div>
+        <div class="section-heading"><div><p class="eyebrow">اختار اللي محتاجه</p><h2>خطوتك الجاية</h2></div><span class="muted small">على راحتك</span></div>
         <div class="quick-grid">
-          <button class="quick-card" data-nav="urge"><span class="quick-icon blue">✦</span><b>حاسس برغبة؟</b><small>ابدأ خطة مساعدة فورية</small></button>
-          <button class="quick-card" data-nav="journal"><span class="quick-icon violet">◷</span><b>سجّل يومك</b><small>المزاج والنوم والمحفزات</small></button>
+          <button class="quick-card quick-urge" data-nav="urge"><span class="quick-icon">◎</span><b>محتاج مساعدة دلوقتي؟</b><small>خطة عملية تعدّي بيها الرغبة</small><span class="quick-arrow">←</span></button>
+          <button class="quick-card quick-journal" data-nav="journal"><span class="quick-icon">⌁</span><b>سجّل يومك</b><small>افهم مزاجك ونومك ومحفزاتك</small><span class="quick-arrow">←</span></button>
         </div>
-        <div class="section-heading"><div><p class="eyebrow">نظرة عامة</p><h2>تقدمك</h2></div><button class="text-button" data-nav="insights">كل التقارير ←</button></div>
+        <div class="section-heading"><div><p class="eyebrow">تقدمك بالأرقام</p><h2>صورة سريعة</h2></div><button class="text-button" data-nav="insights">التقارير <span>←</span></button></div>
         <div class="stats-grid">
-          <div class="stat-card"><span class="stat-label">أيام المتابعة</span><b id="trackedDays">0</b><small>يوم مسجل</small></div>
-          <div class="stat-card"><span class="stat-label">جلسات المساعدة</span><b id="urgeSessions">0</b><small>مرة استخدمت الأدوات</small></div>
-          <div class="stat-card"><span class="stat-label">متوسط المزاج</span><b id="moodAverage">—</b><small>آخر 7 أيام</small></div>
-          <div class="stat-card"><span class="stat-label">متوسط النوم</span><b id="sleepAverage">—</b><small>ساعة في الليلة</small></div>
+          <div class="stat-card"><span class="stat-icon">▦</span><span class="stat-label">أيام المتابعة</span><b id="trackedDays">0</b><small>يوم مسجل</small></div>
+          <div class="stat-card"><span class="stat-icon">✧</span><span class="stat-label">جلسات المساعدة</span><b id="urgeSessions">0</b><small>مرة وقفت مع نفسك</small></div>
+          <div class="stat-card"><span class="stat-icon">☼</span><span class="stat-label">متوسط المزاج</span><b id="moodAverage">—</b><small>آخر 7 أيام</small></div>
+          <div class="stat-card"><span class="stat-icon">☾</span><span class="stat-label">متوسط النوم</span><b id="sleepAverage">—</b><small>ساعة في الليلة</small></div>
         </div>
-        <div class="note-card"><span class="note-icon">♡</span><div><b>افتكر</b><p>الهدف مش إنك تبقى مثالي. الهدف إنك تفهم نفسك وتبني استجابة صحية للمواقف الصعبة.</p></div></div>
+        <div class="home-actions"><button class="secondary-btn" id="recordRelapseBtn">تسجيل تعثّر والتعلّم منه</button><button class="secondary-btn" data-nav="academy">افتح مكتبة التعافي</button></div>
+        <div class="panel today-plan"><div class="section-heading inside"><div><p class="eyebrow">روتين بسيط</p><h2>3 حاجات لنفسك النهارده</h2></div><span class="muted small" id="taskProgress">0/3</span></div><div class="task-list" id="dailyTasks"><label><input type="checkbox" data-task="move"> <span>أتحرك 10 دقايق</span></label><label><input type="checkbox" data-task="phone"> <span>أبعد الموبايل وقت النوم</span></label><label><input type="checkbox" data-task="journal"> <span>أسجل حالتي النهارده</span></label></div></div>
+        <div class="note-card"><span class="note-icon">♡</span><div><b>افتكر دايمًا</b><p>قيمتك مش مرتبطة بعدّاد. لو يوم كان صعب، ده مش بيمسح اللي اتعلمته ولا يمنعك تبدأ من جديد.</p></div></div>
       </section>
 
       <section class="view" id="view-urge">
-        <div class="page-heading"><p class="eyebrow">أداة فورية</p><h1>خلّينا نعدّي اللحظة دي</h1><p class="muted">الرغبة شعور مؤقت، ومش لازم تتحول لتصرف. اختار خطوة واحدة دلوقتي.</p></div>
-        <div class="urge-card" id="urgeIntro">
-          <div class="breath-orb">تنفّس</div>
-          <h2>خد مساحة قبل ما تقرر</h2><p class="muted">هنمشي مع بعض في خطوات بسيطة من غير لوم أو ضغط.</p>
-          <label class="field-label" for="urgeLevel">شدة الرغبة دلوقتي: <strong id="urgeLevelValue">5/10</strong></label>
-          <input id="urgeLevel" type="range" min="1" max="10" value="5" />
-          <label class="field-label" for="urgeTrigger">إيه أقرب سبب؟</label>
-          <select id="urgeTrigger"><option>مش عارف</option><option>ملل</option><option>توتر أو ضغط</option><option>وحدة</option><option>تصفح أو محتوى مثير</option><option>السهر أو قلة النوم</option><option>عادة مرتبطة بمكان أو وقت</option></select>
-          <button class="primary-btn full" id="beginUrgeBtn">ابدأ خطة الـ 10 دقايق</button>
-        </div>
-        <div class="urge-card hidden" id="urgeActive">
-          <div class="timer-ring"><strong id="timerText">10:00</strong><span>دقايق لنفسك</span></div>
-          <p class="eyebrow center">الخطوة الحالية</p><h2 id="urgeStepTitle">ابعد عن المحفز</h2><p class="muted center" id="urgeStepText">اقفل الصفحة أو التطبيق اللي بيحفزك، وحط الموبايل بعيد عن إيدك.</p>
-          <div class="step-dots" id="stepDots"><i class="on"></i><i></i><i></i><i></i></div>
-          <button class="primary-btn full" id="nextUrgeStep">الخطوة التالية</button>
-          <button class="quiet-btn full" id="endUrgeBtn">إنهاء الجلسة</button>
-        </div>
+        <div class="page-heading"><p class="eyebrow">أداة فورية · من غير أحكام</p><h1>خلّينا نعدّي اللحظة دي</h1><p class="muted">الرغبة شعور مؤقت، ومش لازم تتحول لتصرف. اختار خطوة واحدة دلوقتي.</p></div>
+        <div class="urge-card" id="urgeIntro"><div class="breath-orb">تنفّس</div><h2>خد مساحة قبل ما تقرر</h2><p class="muted">هنمشي مع بعض في خطوات بسيطة من غير لوم أو ضغط.</p><label class="field-label" for="urgeLevel">شدة الرغبة دلوقتي: <strong id="urgeLevelValue">5/10</strong></label><input id="urgeLevel" type="range" min="1" max="10" value="5" /><label class="field-label" for="urgeTrigger">إيه أقرب سبب؟</label><select id="urgeTrigger"><option>مش عارف</option><option>ملل</option><option>توتر أو ضغط</option><option>وحدة</option><option>تصفح أو محتوى مثير</option><option>السهر أو قلة النوم</option><option>عادة مرتبطة بمكان أو وقت</option></select><button class="primary-btn full" id="beginUrgeBtn">ابدأ خطة الـ 10 دقايق <span>←</span></button></div>
+        <div class="urge-card hidden" id="urgeActive"><div class="timer-ring"><strong id="timerText">10:00</strong><span>دقايق لنفسك</span></div><p class="eyebrow center">الخطوة الحالية</p><h2 id="urgeStepTitle">ابعد عن المحفز</h2><p class="muted center" id="urgeStepText">اقفل الصفحة أو التطبيق اللي بيحفزك، وحط الموبايل بعيد عن إيدك.</p><div class="step-dots" id="stepDots"><i class="on"></i><i></i><i></i><i></i></div><button class="primary-btn full" id="nextUrgeStep">الخطوة التالية</button><button class="quiet-btn full" id="endUrgeBtn">إنهاء الجلسة</button></div>
         <div class="note-card"><span class="note-icon">ⓘ</span><div><b>لو الرغبة لسه قوية</b><p>غيّر المكان، اقعد في مساحة مشتركة، أو كلم شخص تثق فيه. لو السلوك مسببلك ضيق مستمر، مختص نفسي يقدر يساعدك بدون أحكام.</p></div></div>
       </section>
 
       <section class="view" id="view-journal">
         <div class="page-heading"><p class="eyebrow">تسجيل يومي</p><h1>إنت عامل إيه النهارده؟</h1><p class="muted">التسجيل بيساعدك تلاحظ الأنماط مع الوقت.</p></div>
-        <form class="panel form-stack" id="journalForm">
-          <div><label class="field-label">المزاج العام</label><div class="mood-options" id="moodOptions">
-            <button type="button" data-mood="1"><span>😞</span><small>صعب</small></button><button type="button" data-mood="2"><span>😕</span><small>مش أحسن حاجة</small></button><button type="button" data-mood="3" class="selected"><span>😐</span><small>عادي</small></button><button type="button" data-mood="4"><span>🙂</span><small>كويس</small></button><button type="button" data-mood="5"><span>😄</span><small>ممتاز</small></button>
-          </div></div>
-          <div><label class="field-label" for="sleepHours">نمت كام ساعة؟ <b id="sleepValue">7 ساعات</b></label><input type="range" id="sleepHours" min="0" max="12" step=".5" value="7" /></div>
-          <div><label class="field-label" for="stressLevel">مستوى التوتر <b id="stressValue">5/10</b></label><input type="range" id="stressLevel" min="1" max="10" value="5" /></div>
-          <div><label class="field-label" for="journalTriggers">إيه اللي أثّر عليك النهارده؟</label><select id="journalTriggers"><option>مفيش محفز واضح</option><option>ملل</option><option>توتر أو ضغط</option><option>وحدة</option><option>محتوى على الإنترنت</option><option>السهر أو قلة النوم</option><option>خلاف أو موقف صعب</option><option>سبب تاني</option></select></div>
-          <div><label class="field-label" for="journalNote">ملاحظاتك <span class="muted">(اختياري)</span></label><textarea id="journalNote" rows="3" placeholder="اكتب أي حاجة حابب تفتكرها..."></textarea></div>
-          <button class="primary-btn full" type="submit">حفظ تسجيل اليوم</button><p class="form-feedback" id="journalFeedback"></p>
-        </form>
+        <form class="panel form-stack" id="journalForm"><div><label class="field-label">المزاج العام</label><div class="mood-options" id="moodOptions"><button type="button" data-mood="1"><span>😞</span><small>صعب</small></button><button type="button" data-mood="2"><span>😕</span><small>مش أحسن حاجة</small></button><button type="button" data-mood="3" class="selected"><span>😐</span><small>عادي</small></button><button type="button" data-mood="4"><span>🙂</span><small>كويس</small></button><button type="button" data-mood="5"><span>😄</span><small>ممتاز</small></button></div></div><div><label class="field-label" for="sleepHours">نمت كام ساعة؟ <b id="sleepValue">7 ساعات</b></label><input type="range" id="sleepHours" min="0" max="12" step=".5" value="7" /></div><div><label class="field-label" for="stressLevel">مستوى التوتر <b id="stressValue">5/10</b></label><input type="range" id="stressLevel" min="1" max="10" value="5" /></div><div><label class="field-label" for="journalTriggers">إيه اللي أثّر عليك النهارده؟</label><select id="journalTriggers"><option>مفيش محفز واضح</option><option>ملل</option><option>توتر أو ضغط</option><option>وحدة</option><option>محتوى على الإنترنت</option><option>السهر أو قلة النوم</option><option>خلاف أو موقف صعب</option><option>سبب تاني</option></select></div><div><label class="field-label" for="journalNote">ملاحظاتك <span class="muted">(اختياري)</span></label><textarea id="journalNote" rows="3" placeholder="اكتب أي حاجة حابب تفتكرها..."></textarea></div><button class="primary-btn full" type="submit">حفظ تسجيل اليوم ✓</button><p class="form-feedback" id="journalFeedback"></p></form>
       </section>
 
-      <section class="view" id="view-insights">
-        <div class="page-heading"><p class="eyebrow">صورة أوضح</p><h1>تحليلاتك</h1><p class="muted">البيانات المسجلة عندك، من غير افتراضات أو أحكام.</p></div>
-        <div class="stats-grid">
-          <div class="stat-card"><span class="stat-label">أيام مسجلة</span><b id="reportDays">0</b></div><div class="stat-card"><span class="stat-label">جلسات مساعدة</span><b id="reportSessions">0</b></div>
+      <section class="view" id="view-academy">
+        <div class="page-heading"><p class="eyebrow">معرفة من غير أحكام</p><h1>مكتبة التعافي</h1><p class="muted">محتوى قصير يساعدك تفهم العادات وتتعامل مع اللحظات الصعبة.</p></div>
+        <div class="academy-grid">
+          <button class="academy-card" data-lesson="urge"><span>◎</span><b>افهم الرغبة</b><small>ليه بتعلى وتهدى؟ وإزاي تدي نفسك مساحة.</small><i>اقرأ الدرس ←</i></button>
+          <button class="academy-card" data-lesson="triggers"><span>⌁</span><b>اعرف محفزاتك</b><small>اربط بين الوقت والمكان والمشاعر والسلوك.</small><i>اقرأ الدرس ←</i></button>
+          <button class="academy-card" data-lesson="slip"><span>↗</span><b>بعد التعثّر</b><small>حوّل اللي حصل لمعلومة وخطوة عملية.</small><i>اقرأ الدرس ←</i></button>
+          <button class="academy-card" data-lesson="routine"><span>☼</span><b>ابني روتين يحميك</b><small>النوم والحركة وتقليل العزلة الرقمية.</small><i>اقرأ الدرس ←</i></button>
         </div>
-        <div class="panel"><div class="section-heading inside"><h2>المزاج خلال 7 أيام</h2><span class="muted small">من 5</span></div><div class="bar-chart" id="moodChart"></div></div>
-        <div class="panel"><div class="section-heading inside"><h2>النوم خلال 7 أيام</h2><span class="muted small">بالساعات</span></div><div class="bar-chart" id="sleepChart"></div></div>
-        <div class="panel"><h2>المحفزات المسجلة</h2><div id="triggerSummary" class="trigger-list"><p class="muted">لسه مفيش بيانات كفاية. سجّل يومك عشان تظهر الأنماط.</p></div></div>
-        <button class="secondary-btn full" id="exportBtn">تصدير نسخة من بياناتي</button>
+        <div class="panel"><h2>مبدأ RESET</h2><p class="muted">التعافي مش اختبار إرادة طول الوقت. هو مجموعة تغييرات صغيرة في البيئة والروتين وطريقة التعامل مع المشاعر. لو السلوك خارج عن السيطرة أو بيسبب ضيق كبير، الدعم من مختص نفسي ممكن يكون خطوة مفيدة.</p></div>
       </section>
 
-      <section class="view" id="view-challenges">
-        <div class="page-heading"><p class="eyebrow">خطوات صغيرة</p><h1>تحدياتك</h1><p class="muted">الإنجاز مش بس عدد الأيام؛ كل مهارة بتبنيها تستحق التقدير.</p></div>
-        <div class="challenge-card featured"><span class="challenge-symbol">✧</span><div><span class="eyebrow light">تحدي البداية</span><h2>7 أيام من الوعي</h2><p>سجّل حالتك يوميًا، ولاحظ محفزاتك، وجرّب أداة مساعدة واحدة على الأقل.</p><div class="progress-track"><i id="challengeProgress"></i></div><small id="challengeLabel">0 من 7 أيام مكتملة</small></div></div>
-        <div class="panel"><h2>إنجازاتك</h2><div class="achievement-grid" id="achievements"><div class="achievement locked"><span>◉</span><b>أول تسجيل</b><small>سجّل يومك لأول مرة</small></div><div class="achievement locked"><span>✦</span><b>طلبت المساعدة</b><small>جرّب خطة مقاومة الرغبة</small></div><div class="achievement locked"><span>⌁</span><b>ملاحظ واعي</b><small>سجّل 3 أيام</small></div><div class="achievement locked"><span>☾</span><b>اهتميت براحتك</b><small>سجّل النوم 3 مرات</small></div></div></div>
-      </section>
+      <section class="view" id="view-insights"><div class="page-heading"><p class="eyebrow">صورة أوضح</p><h1>تحليلاتك</h1><p class="muted">البيانات المسجلة عندك، من غير افتراضات أو أحكام.</p></div><div class="stats-grid"><div class="stat-card"><span class="stat-label">أيام مسجلة</span><b id="reportDays">0</b></div><div class="stat-card"><span class="stat-label">جلسات مساعدة</span><b id="reportSessions">0</b></div><div class="stat-card"><span class="stat-label">مرات تعثّر مسجلة</span><b id="reportRelapses">0</b></div><div class="stat-card"><span class="stat-label">أطول فترة</span><b id="bestStreak">0</b></div></div><div class="panel"><div class="section-heading inside"><h2>المزاج خلال 7 أيام</h2><span class="muted small">من 5</span></div><div class="bar-chart" id="moodChart"></div></div><div class="panel"><div class="section-heading inside"><h2>النوم خلال 7 أيام</h2><span class="muted small">بالساعات</span></div><div class="bar-chart" id="sleepChart"></div></div><div class="panel"><h2>المحفزات المسجلة</h2><div id="triggerSummary" class="trigger-list"><p class="muted">لسه مفيش بيانات كفاية. سجّل يومك عشان تظهر الأنماط.</p></div></div><div class="panel"><h2>مراجعة التعثّرات</h2><div id="relapseHistory" class="trigger-list"><p class="muted">مفيش تسجيلات لحد دلوقتي.</p></div></div><button class="secondary-btn full" id="exportBtn">تصدير نسخة من بياناتي</button></section>
 
-      <section class="view" id="view-settings">
-        <div class="page-heading"><p class="eyebrow">بياناتك تحت سيطرتك</p><h1>الإعدادات والخصوصية</h1></div>
-        <div class="panel settings-list"><div><div><b>قفل التطبيق</b><small>ميزة القفل البيومتري تحتاج غلاف iOS أو تكاملًا مدعومًا.</small></div><span class="beta-tag">لاحقًا</span></div><div><div><b>تذكير يومي</b><small>تذكير لطيف لتسجيل حالتك.</small></div><button class="toggle" id="reminderToggle" aria-label="تفعيل التذكير"><i></i></button></div><div><div><b>حماية المحتوى</b><small>إرشادات تفعيل قيود المواقع على iPhone.</small></div><button class="text-button" id="protectionBtn">عرض الإرشادات ←</button></div><div><div><b>تصدير بياناتك</b><small>احتفظ بنسخة قابلة للقراءة.</small></div><button class="text-button" id="settingsExportBtn">تصدير ←</button></div></div>
-        <div class="panel danger-zone"><h2>إدارة البيانات</h2><p class="muted">حذف البيانات يمسح التسجيلات والإعدادات المحفوظة على هذا الجهاز.</p><button class="danger-btn" id="deleteDataBtn">حذف كل بياناتي</button></div>
-        <p class="disclaimer">البيانات في هذه النسخة محفوظة محليًا داخل المتصفح على جهازك. لا توجد مزامنة سحابية أو تشفير مخصص في هذه النسخة التجريبية.</p>
-      </section>
+      <section class="view" id="view-challenges"><div class="page-heading"><p class="eyebrow">خطوات صغيرة</p><h1>تحدياتك</h1><p class="muted">الإنجاز مش بس عدد الأيام؛ كل مهارة بتبنيها تستحق التقدير.</p></div><div class="challenge-card featured"><span class="challenge-symbol">✧</span><div><span class="eyebrow light">تحدي البداية</span><h2>7 أيام من الوعي</h2><p>سجّل حالتك يوميًا، ولاحظ محفزاتك، وجرّب أداة مساعدة واحدة على الأقل.</p><div class="progress-track"><i id="challengeProgress"></i></div><small id="challengeLabel">0 من 7 أيام مكتملة</small></div></div><div class="panel"><h2>إنجازاتك</h2><div class="achievement-grid" id="achievements"><div class="achievement locked"><span>◉</span><b>أول تسجيل</b><small>سجّل يومك لأول مرة</small></div><div class="achievement locked"><span>✦</span><b>طلبت المساعدة</b><small>جرّب خطة مقاومة الرغبة</small></div><div class="achievement locked"><span>⌁</span><b>ملاحظ واعي</b><small>سجّل 3 أيام</small></div><div class="achievement locked"><span>☾</span><b>اهتميت براحتك</b><small>سجّل النوم 3 مرات</small></div></div></div></section>
+
+      <section class="view" id="view-settings"><div class="page-heading"><p class="eyebrow">بياناتك تحت سيطرتك</p><h1>الإعدادات والخصوصية</h1></div><div class="panel settings-list"><div><div><b>قفل التطبيق</b><small>ميزة القفل البيومتري تحتاج غلاف iOS أو تكاملًا مدعومًا.</small></div><span class="beta-tag">لاحقًا</span></div><div><div><b>تذكير يومي</b><small>تذكير لطيف لتسجيل حالتك.</small></div><button class="toggle" id="reminderToggle" aria-label="تفعيل التذكير"><i></i></button></div><div><div><b>الأصوات التفاعلية</b><small>نغمات هادئة عند إتمام الخطوات والحفظ.</small></div><button class="toggle" id="soundToggle" aria-label="تفعيل الأصوات"><i></i></button></div><div><div><b>حماية المحتوى</b><small>إرشادات تفعيل قيود المواقع على iPhone.</small></div><button class="text-button" id="protectionBtn">عرض الإرشادات ←</button></div><div><div><b>تصدير بياناتك</b><small>احتفظ بنسخة قابلة للقراءة.</small></div><button class="text-button" id="settingsExportBtn">تصدير ←</button></div><div><div><b>استعادة نسخة احتياطية</b><small>استرجع بيانات سبق تصديرها من RESET على نفس الجهاز أو جهاز آخر.</small></div><button class="text-button" id="settingsImportBtn">استعادة ←</button><input id="importFile" type="file" accept="application/json,.json" hidden></div></div><div class="panel danger-zone"><h2>إدارة البيانات</h2><p class="muted">حذف البيانات يمسح التسجيلات والإعدادات المحفوظة على هذا الجهاز.</p><button class="danger-btn" id="deleteDataBtn">حذف كل بياناتي</button></div><p class="disclaimer">البيانات في هذه النسخة محفوظة محليًا داخل المتصفح على جهازك. لا توجد مزامنة سحابية أو تشفير مخصص في هذه النسخة التجريبية.</p></section>
     </main>
-
-    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
-      <button class="nav-item active" data-view="home"><span>⌂</span><small>الرئيسية</small></button>
-      <button class="nav-item" data-view="urge"><span>✦</span><small>مساعدة</small></button>
-      <button class="nav-item" data-view="journal"><span>＋</span><small>يومياتي</small></button>
-      <button class="nav-item" data-view="insights"><span>▥</span><small>تحليلات</small></button>
-      <button class="nav-item" data-view="settings"><span>⚙</span><small>المزيد</small></button>
-    </nav>
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي"><button class="nav-item active" data-view="home"><span>⌂</span><small>الرئيسية</small></button><button class="nav-item" data-view="urge"><span>✳</span><small>مساعدة</small></button><button class="nav-item" data-view="journal"><span>＋</span><small>يومياتي</small></button><button class="nav-item" data-view="insights"><span>▥</span><small>تحليلات</small></button><button class="nav-item" data-view="academy"><span>✧</span><small>المكتبة</small></button><button class="nav-item" data-view="challenges"><span>◇</span><small>تحدياتي</small></button><button class="nav-item" data-view="settings"><span>⚙</span><small>المزيد</small></button></nav>
   </div>
-
   <dialog id="modal"><div class="modal-content"><button class="modal-close" id="modalClose">×</button><div id="modalBody"></div></div></dialog>
   <script src="app.js"></script>
 </body>
