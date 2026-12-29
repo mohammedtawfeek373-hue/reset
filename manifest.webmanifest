@@ -5,7 +5,19 @@
   "dir": "rtl",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0b171d",
-  "theme_color": "#0b171d",
-  "description": "تجربة تعافٍ شخصية تفاعلية لبناء عادات صحية وفهم المحفزات."
+  "background_color": "#0d1522",
+  "theme_color": "#101827",
+  "description": "تجربة تعافٍ شخصية تفاعلية لبناء عادات صحية وفهم المحفزات.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
 }
